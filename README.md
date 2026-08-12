@@ -17,12 +17,23 @@ All rows use the same 994-token WikiText-2 slice and 3-bit mode. Lower perplexit
 
 This supports one narrow claim: in this recorded local reproduction, FPQ v8 RLF preserved the selected Qwen slice with low-single-digit perplexity degradation and materially outperformed the recorded HQQ configuration. It does **not** establish a general frontier or a packed 3.0-bits-per-weight result.
 
+## HQQ comparator audit (2026-08-11)
+
+The HQQ result was sanity-checked in a clean clone with the pinned package versions in `requirements.txt` in two independent ways:
+
+- the recorded 3-bit/group-64/axis-1 configuration generated coherent greedy text from the fixed prompt `The purpose of reliable AI evaluation is`, while its rerun PPL moved from `16.2280` to `36.9673` (`+127.80%`);
+- the 4-bit/group-64/axis-1 control generated coherent text and moved PPL from `16.2280` to `17.5856` (`+8.37%`).
+
+This supports the conclusion that the high 3-bit degradation is configuration-specific rather than a broken HQQ execution path. The audit rerun processed 1,504 tokens because the current pinned tokenizer/dataset stack maps the existing character-bounded fixture differently than the original 994-token receipt. Therefore the audit is a directional sanity check, not a replacement row or a cross-run numerical comparison with FPQ. The next evidence revision will replace the character-bounded fixture with an exact token-ID boundary.
+
 ## Evidence and verification
 
 - Machine-readable results: [`artifacts/qwen_comparison.csv`](artifacts/qwen_comparison.csv)
 - Raw FPQ v8 receipt: [`receipts/qwen_ppl_v8_bits3.txt`](receipts/qwen_ppl_v8_bits3.txt)
 - Raw FPQ v4 receipt: [`receipts/qwen_ppl_v4_bits3.txt`](receipts/qwen_ppl_v4_bits3.txt)
 - Raw HQQ receipt: [`receipts/qwen_hqq_bits3_g64_axis1_cpu.txt`](receipts/qwen_hqq_bits3_g64_axis1_cpu.txt)
+- HQQ 3-bit audit receipt: [`receipts/qwen_hqq_bits3_g64_axis1_cpu_audit.txt`](receipts/qwen_hqq_bits3_g64_axis1_cpu_audit.txt) (`a35da9af017f4c0005dd09ddc08b81eb89f628ce8c3eaa09eb4618e3ad9843fe`)
+- HQQ 4-bit control receipt: [`receipts/qwen_hqq_bits4_g64_axis1_cpu_audit.txt`](receipts/qwen_hqq_bits4_g64_axis1_cpu_audit.txt) (`bd1f7b76e4bce35fb1edf96eddf198d12fb25299aabb44b8e62fa96763c2406c`)
 - Method and limitations: [`METHODOLOGY.md`](METHODOLOGY.md)
 
 Verify that the public receipts match the published checksums and result table:

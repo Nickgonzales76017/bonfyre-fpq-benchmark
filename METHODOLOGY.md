@@ -24,6 +24,7 @@ The public pack therefore provides independently checkable evidence integrity an
 - One model and one short corpus slice; results should not be generalized to other models, datasets, bit widths, or hardware.
 - The FPQ and HQQ baselines differ by 0.0014 PPL because they were produced in separate process runs.
 - The HQQ run is one configuration, not an exhaustive HQQ tuning exercise.
+- The 2026-08-11 HQQ audit adds a fixed-prompt greedy-generation coherence probe and a 4-bit/group-64/axis-1 control. Both generated coherent text; 3-bit degraded PPL by 127.80% while 4-bit degraded it by 8.37%. The audit's current pinned stack produced 1,504 tokens from the legacy character-bounded fixture, so these audit receipts validate the execution path but do not replace or numerically merge with the original 994-token comparison table.
 - No GPTQ, AWQ, QuIP#, or TurboQuant comparison is claimed.
 - “3-bit mode” is a codec configuration, not proof of 3.0 packed bits per weight. The recorded native FPQ path has not yet demonstrated the headline packed rate.
 - Decode throughput and peak-memory results are not part of this pack.

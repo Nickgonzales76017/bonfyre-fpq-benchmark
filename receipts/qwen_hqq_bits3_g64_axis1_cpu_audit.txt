@@ -1,0 +1,36 @@
+═══════════════════════════════════════════════════════
+ HQQ PERPLEXITY BENCHMARK
+ Model:      Qwen/Qwen2.5-0.5B
+ Bits:       3
+ Group size: 64
+ Axis:       1
+ Device:     cpu
+═══════════════════════════════════════════════════════
+
+[1/5] Loading model and tokenizer...
+  Total params: 494,032,768
+
+[2/5] Loading WikiText-2 test set...
+  Dataset chars: 4,000
+
+[3/5] Computing BASELINE perplexity...
+  Baseline PPL: 16.2280  (1,504 tokens)
+
+[4/5] Applying HQQ@3 quantization...
+  Layer type after quantization: HQQLinear
+
+[5/5] Computing HQQ@3 perplexity...
+  HQQ@3 PPL: 36.9673  (1,504 tokens)
+
+[coherence] Generating 32 tokens from a fixed prompt...
+  Prompt: The purpose of reliable AI evaluation is
+  Generated: The purpose of reliable AI evaluation is to provide a basis for the design of the training set and the general design of the training procedure. The training set is the training data set and the training procedure
+
+═══════════════════════════════════════════════════════
+ HQQ BENCHMARK RESULTS
+═══════════════════════════════════════════════════════
+  Baseline PPL:          16.2280
+  HQQ@3 PPL:          36.9673
+  PPL degradation:       +127.80%
+  Quantized layer type:  HQQLinear
+═══════════════════════════════════════════════════════

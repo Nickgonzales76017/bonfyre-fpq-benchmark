@@ -37,6 +37,8 @@ def main():
     parser.add_argument("--stride", type=int, default=256)
     parser.add_argument("--max-tokens", type=int, default=1000)
     parser.add_argument("--device", type=str, default="cpu")
+    parser.add_argument("--prompt", type=str, default="The purpose of reliable AI evaluation is")
+    parser.add_argument("--max-new-tokens", type=int, default=32)
     args = parser.parse_args()
 
     print("═══════════════════════════════════════════════════════")
@@ -97,6 +99,19 @@ def main():
         device=args.device,
     )
     print(f"  HQQ@{args.bits} PPL: {ppl_hqq:.4f}  ({n_tokens_hqq:,} tokens)")
+
+    print(f"\n[coherence] Generating {args.max_new_tokens} tokens from a fixed prompt...")
+    prompt_ids = tokenizer(args.prompt, return_tensors="pt").input_ids.to(args.device)
+    with torch.no_grad():
+        generated = model.generate(
+            prompt_ids,
+            max_new_tokens=args.max_new_tokens,
+            do_sample=False,
+            pad_token_id=tokenizer.eos_token_id,
+        )
+    generated_text = tokenizer.decode(generated[0], skip_special_tokens=True)
+    print(f"  Prompt: {args.prompt}")
+    print(f"  Generated: {generated_text}")
 
     print("\n═══════════════════════════════════════════════════════")
     print(" HQQ BENCHMARK RESULTS")
