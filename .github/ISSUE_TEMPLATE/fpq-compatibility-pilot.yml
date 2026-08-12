@@ -1,0 +1,53 @@
+name: FPQ compatibility conversion pilot
+description: Request the fixed-price USD 7,500 single-model compatibility pilot.
+title: "[Pilot] "
+labels: ["commercial-intake"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Public intake only. Do not include model weights, credentials, personal data, or confidential material. Submitting this form is a request for scoping, not a purchase or contract.
+  - type: input
+    id: organization
+    attributes:
+      label: Organization
+      description: Public organization or project name.
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      description: Public model identifier and license URL. The pilot covers one openly licensed transformer up to 1B parameters.
+    validations:
+      required: true
+  - type: input
+    id: deployment_target
+    attributes:
+      label: Deployment target
+      description: One hardware/runtime target, such as Apple Silicon CPU/MPS or Linux CPU.
+    validations:
+      required: true
+  - type: input
+    id: corpus
+    attributes:
+      label: Public evaluation corpus
+      description: Public dataset identifier and the bounded slice or token budget to evaluate.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: State the required perplexity, storage-rate, memory, or throughput thresholds.
+    validations:
+      required: true
+  - type: checkboxes
+    id: commercial
+    attributes:
+      label: Commercial acknowledgement
+      options:
+        - label: I understand this is a USD 7,500 fixed-price pilot and that scope and contract must be agreed before work begins.
+          required: true
+        - label: I confirm no confidential data or proprietary weights are included in this issue.
+          required: true
