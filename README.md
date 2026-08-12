@@ -55,6 +55,19 @@ One model, one deployment target, one bounded conversion:
 
 The pilot excludes training, fine-tuning, proprietary model weights, production hosting, and claims beyond the measured configuration. Start with the [compatibility-pilot intake](https://github.com/Nickgonzales76017/bonfyre-fpq-benchmark/issues/new?template=fpq-compatibility-pilot.yml).
 
+## $1,750 edge deployment evidence diagnostic
+
+For edge and embedded teams that need response data before funding a full conversion, one openly licensed model and one named device/runtime target:
+
+- reproduce the current FP32 baseline on one agreed public corpus slice;
+- run one bounded conversion attempt against the target's documented import/runtime boundary;
+- measure tensor coverage, realized storage rate, peak host memory, and one target-relevant latency or throughput metric when the target exposes it;
+- separate converter, importer, operator, memory, and unsupported-capability failures;
+- deliver a checksummed evidence bundle and a concise go/no-go report with the next smallest engineering step;
+- fixed price: **$1,750 USD**; target delivery: 5 business days after model, target, fixture, and acceptance criteria are agreed.
+
+This diagnostic excludes firmware work, board procurement, production integration, training/fine-tuning, proprietary weights, and claims about unmeasured hardware. Start with the [edge deployment diagnostic intake](https://github.com/Nickgonzales76017/bonfyre-fpq-benchmark/issues/new?template=edge-deployment-diagnostic.yml). Do not post private models, traces, or device credentials publicly.
+
 ## License
 
 Scripts and documentation in this repository are MIT licensed. Model weights and datasets are not redistributed.

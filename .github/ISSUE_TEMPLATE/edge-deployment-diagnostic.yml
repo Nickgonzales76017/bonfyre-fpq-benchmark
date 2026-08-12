@@ -1,0 +1,49 @@
+name: Edge deployment evidence diagnostic
+description: Public-safe intake for one $1,750 model-to-edge-target diagnostic
+title: "[Edge diagnostic] "
+labels:
+  - edge-diagnostic
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This intake is public. Do not include private model weights, device credentials, proprietary traces, or confidential data. Scope, secure transfer, terms, availability, and payment are agreed before work begins.
+  - type: input
+    id: model
+    attributes:
+      label: Openly licensed model
+      description: Public model identifier and license.
+      placeholder: organization/model-name — license
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: Edge device or runtime target
+      description: One named hardware, SDK, importer, or runtime boundary.
+      placeholder: device / SDK / runtime and version
+    validations:
+      required: true
+  - type: textarea
+    id: boundary
+    attributes:
+      label: Current deployment boundary
+      description: Public-safe description of the converter, importer, operator, memory, or unsupported-capability question.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Required evidence and acceptance criteria
+      description: Name the public corpus slice and the one target-relevant latency or throughput metric, if exposed.
+    validations:
+      required: true
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Scope acknowledgement
+      options:
+        - label: I will not post private weights, credentials, traces, or confidential fixtures publicly.
+          required: true
+        - label: I understand the fixed asking price is $1,750 USD and work begins only after scope, secure transfer, terms, availability, and payment are agreed.
+          required: true
