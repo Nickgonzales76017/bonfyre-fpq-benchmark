@@ -1,0 +1,19 @@
+{
+  "dataset": "wikitext/wikitext-2-raw-v1:test",
+  "dataset_fingerprint": "7ccd6deaa4fc56e5",
+  "hqq": {
+    "axis": 1,
+    "bits": 3,
+    "group_size": 64
+  },
+  "input_token_count": 299078,
+  "input_token_ids_sha256": "8ffcee84dd4b684ec631cb52845e18c9c181ce6fdb8b26d65a4ffdc3d35fbda3",
+  "label": "hqq-3bit-g64-axis1",
+  "loss_token_count": 299077,
+  "max_length": 512,
+  "model": "Qwen/Qwen2.5-0.5B",
+  "perplexity": 29.293370040774043,
+  "schema": "bonfyre.fpq.full_split_perplexity.v1",
+  "stride": 256,
+  "torch": "2.8.0"
+}
